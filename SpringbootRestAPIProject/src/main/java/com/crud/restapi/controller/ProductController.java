@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.crud.restapi.entity.Product;
@@ -62,5 +63,15 @@ public class ProductController {
 //	        }
 //	        repository.deleteById(id);
 	        return "Product with ID " + id + " deleted successfully";
+	}
+
+	@GetMapping("/products/search/category/{category}")
+	public List<Product> getProductsByCategory(@PathVariable String category) {
+		return repository.findByCategoryIgnoreCase(category);
+	}
+
+	@GetMapping("/products/search")
+	public List<Product> searchProductsByName(@RequestParam String keyword) {
+		return repository.findByNameContainingIgnoreCase(keyword);
 	}
 }
