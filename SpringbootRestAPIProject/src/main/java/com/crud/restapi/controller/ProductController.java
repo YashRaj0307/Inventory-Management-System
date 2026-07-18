@@ -74,4 +74,9 @@ public class ProductController {
 	public List<Product> searchProductsByName(@RequestParam String keyword) {
 		return repository.findByNameContainingIgnoreCase(keyword);
 	}
+
+	@GetMapping("/products/price-range")
+	public List<Product> getProductsByPriceRange(@RequestParam float min, @RequestParam float max) {
+		return repository.findByPriceBetween(min, max);
+	}
 }
