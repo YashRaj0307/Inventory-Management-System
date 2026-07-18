@@ -15,6 +15,9 @@ boolean existsById(int id);
 
 	// Search products whose name contains the given keyword (case-insensitive)
 	List<Product> findByNameContainingIgnoreCase(String keyword);
+
+	// Find products within a given price range
+	List<Product> findByPriceBetween(float minPrice, float maxPrice);
 	
 }
 //   "message": "Row was updated or deleted by another transaction (or unsaved-value mapping was incorrect): [com.crud.restapi.entity.Product#1]",
